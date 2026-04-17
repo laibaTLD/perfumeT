@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import './globals.css'
+import { WebBuilderProvider } from '@/app/providers/WebBuilderProvider'
+import { ErrorBoundary } from '@/app/components/ui/ErrorBoundary'
+import { ThemeFontWrapper } from './components/ui/ThemeFontWrapper'
+import { LanguageProvider } from '@/app/i18n/LanguageProvider'
+
+export const metadata: Metadata = {
+  title: '',
+  description: '',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body suppressHydrationWarning>
+        <ErrorBoundary>
+          <WebBuilderProvider>
+            <LanguageProvider>
+              <ThemeFontWrapper>
+                <main className="min-h-screen">
+                  {children}
+                </main>
+              </ThemeFontWrapper>
+            </LanguageProvider>
+          </WebBuilderProvider>
+        </ErrorBoundary>
+      </body>
+    </html>
+  )
+}
